@@ -78,7 +78,7 @@ main>p{max-width:720px;margin:0 auto 18px;text-align:center}
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
 .about h2{text-align:left;margin-top:0}
 .about h2::after{margin-left:0}
-.about>img{width:320px;margin:auto}
+.about>img{width:100%;height:400px;object-fit:cover;border-radius:var(--radius);border:6px solid var(--blanc);box-shadow:0 14px 34px var(--ombre)}
 .check{list-style:none;margin:18px 0 26px}
 .check li{margin-bottom:8px;font-weight:600}
 .check li::before{content:"★";color:var(--rouge);margin-right:12px}
@@ -116,11 +116,11 @@ footer a:hover{text-decoration:underline}
 .legal{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);text-align:center;font-size:.8rem;opacity:.7}
 
 /* ---------- Photos (mêmes noms qu'avant) ---------- */
-.p-index .hero{--img:url(accueil.jpg)} .p-role .hero{--img:url(role.jpg)}
-.p-division .hero{--img:url(divisions.jpg)} .p-rejoindre .hero{--img:url(rejoindre.jpg)}
-.c-ice,.p-ice .hero{--img:url(ice.jpg)} .c-fema,.p-fema .hero{--img:url(fema.jpg)}
-.c-oig,.p-oig .hero{--img:url(oig.jpg)} .c-fps,.p-fps .hero{--img:url(fps.jpg)}
-.c-cbp,.p-cbp .hero{--img:url(cbp.jpg)} .c-cwmd,.p-cwmd .hero{--img:url(cwmd.jpg)}
+.p-index .hero{--img:url(https://i.imgur.com/wJjphrc.jpeg)} .p-role .hero{--img:url(https://i.imgur.com/ZE1G7Be.jpeg)}
+.p-division .hero{--img:url(https://i.imgur.com/aIfMaBj.jpeg)} .p-rejoindre .hero{--img:url(https://i.imgur.com/xl4NTj1.jpeg)}
+.c-ice,.p-ice .hero{--img:url(https://i.imgur.com/sSP6RuO.jpeg)} .c-fema,.p-fema .hero{--img:url(https://i.imgur.com/cUR5tfQ.jpeg)}
+.c-oig,.p-oig .hero{--img:url(https://i.imgur.com/vNUINmk.png)} .c-fps,.p-fps .hero{--img:url(https://i.imgur.com/HlnxHya.jpeg)}
+.c-cbp,.p-cbp .hero{--img:url(https://i.imgur.com/k1haXRn.jpeg)} .c-cwmd,.p-cwmd .hero{--img:url(https://i.imgur.com/mRa2kE9.jpeg)}
 
 /* ---------- Responsive ---------- */
 @media(max-width:980px){
