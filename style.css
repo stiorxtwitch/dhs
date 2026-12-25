@@ -90,7 +90,7 @@ main>p{max-width:720px;margin:0 auto 18px;text-align:center}
 .card p{color:var(--douce);font-size:.95rem}
 .card:hover{transform:translateY(-6px);box-shadow:0 16px 32px var(--ombre);border-top-color:var(--rouge)}
 .photo{--img:none;position:relative;overflow:hidden;display:block;padding:200px 24px 24px;border-top:0}
-.photo::before{content:"";position:absolute;inset:0 0 auto;height:180px;border-bottom:5px solid var(--or);background:var(--img) center/cover,url(logo.svg) center/130px no-repeat,linear-gradient(140deg,var(--bleu),var(--marine-fonce));transition:transform .35s}
+.photo::before{content:"";position:absolute;inset:0 0 auto;height:180px;border-bottom:5px solid var(--or);background:var(--img) center/cover,var(--logo,url(logo.png)) center/130px no-repeat,linear-gradient(140deg,var(--bleu),var(--marine-fonce));transition:transform .35s}
 .photo:hover::before{transform:scale(1.05)}
 main>ul{list-style:none;max-width:760px;margin:0 auto 36px}
 main>ul li{margin-bottom:12px;padding:18px 22px;background:var(--blanc);border-left:5px solid var(--rouge);border-radius:10px;box-shadow:0 4px 14px var(--ombre);font-weight:500}
@@ -140,3 +140,35 @@ footer a:hover{text-decoration:underline}
   .brand b{font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Animations ---------- */
+@keyframes monte{from{opacity:0;translate:0 34px}}
+@keyframes flotte{50%{translate:0 -14px}}
+@keyframes fond{from{background-size:100% 100%,115% auto}}
+@keyframes brille{to{left:130%}}
+.txt>*{animation:monte .8s cubic-bezier(.2,.7,.2,1) backwards}
+.txt>:nth-child(2){animation-delay:.12s}
+.txt>:nth-child(3){animation-delay:.24s}
+.txt>:nth-child(4){animation-delay:.36s}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(90deg,var(--rouge),var(--or),var(--blanc),var(--bleu))}
+.seal{animation:monte 1s backwards,flotte 6s 1s ease-in-out infinite}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:rgba(255,255,255,.35);transform:skewX(-20deg)}
+.btn:hover::after{animation:brille .6s}
+.card{position:relative}
+.card:not(.photo)::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--or);transition:width .35s}
+.card:hover::after{width:100%}
+.photo h3{transition:color .2s}.photo:hover h3{color:var(--rouge)}
+.brand img{transition:rotate .5s}.brand:hover img{rotate:-10deg}
+.strip{background:linear-gradient(110deg,var(--rouge),#7d0f2c,var(--rouge));background-size:220%;animation:vague 9s ease-in-out infinite}
+@keyframes vague{50%{background-position:100%}}
+main>ul li,main .card{text-align:left}
+main .grid+p{margin-top:36px}
+/* apparition au défilement (navigateurs récents) */
+@supports (animation-timeline:view()){
+  main h2,main .card,.about>*,.stats{animation:monte linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}
+  header::before{content:"";position:absolute;left:0;bottom:-10px;z-index:1;height:4px;width:100%;background:var(--or);transform-origin:left;animation:barre linear;animation-timeline:scroll()}
+  @keyframes barre{from{transform:scaleX(0)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}

@@ -1,3 +1,6 @@
+// LOGO : colle ici le lien direct de ton image (ou laisse "logo.png")
+const LOGO_URL = "logo.png";
+
 // COLLE TON LIEN GOOGLE FORMS ENTRE LES GUILLEMETS
 const LIEN_FORMULAIRE = "";
 
@@ -15,4 +18,12 @@ if (zone && LIEN_FORMULAIRE) {
   iframe.src = url.href;
   iframe.title = "Formulaire de candidature (Google Forms)";
   zone.replaceChildren(iframe);
+}
+
+// Applique le logo sur toute la page
+document.querySelectorAll('img[src="logo.png"]').forEach(img => img.src = LOGO_URL);
+const icone = document.querySelector('link[rel="icon"]');
+if (icone) icone.href = LOGO_URL;
+if (LOGO_URL !== "logo.png") {
+  document.documentElement.style.setProperty("--logo", `url("${LOGO_URL}")`);
 }
