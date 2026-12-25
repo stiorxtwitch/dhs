@@ -2,7 +2,7 @@
 const LOGO_URL = "https://i.imgur.com/S5N5Tpl.png";
 
 // COLLE TON LIEN GOOGLE FORMS ENTRE LES GUILLEMETS
-const LIEN_FORMULAIRE = "";
+const LIEN_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSfRJPwQSYnenTg9PUQmsRsMm6YR8nQwUk9-oNXa9WDvw_7pUw/viewform";
 
 const menu = document.getElementById("menu");
 menu.addEventListener("click", () => {
