@@ -1,5 +1,5 @@
 // LOGO : colle ici le lien direct de ton image (ou laisse "logo.png")
-const LOGO_URL = "logo.png";
+const LOGO_URL = "https://i.imgur.com/S5N5Tpl.png";
 
 // COLLE TON LIEN GOOGLE FORMS ENTRE LES GUILLEMETS
 const LIEN_FORMULAIRE = "";
